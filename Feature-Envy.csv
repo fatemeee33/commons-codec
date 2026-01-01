@@ -1,0 +1,14 @@
+org.apache.commons.codec.binary.BaseNCodec::available(Context);org.apache.commons.codec.binary.BaseNCodec.Context;0/3
+org.apache.commons.codec.language.DoubleMetaphone::handleD(String,DoubleMetaphoneResult,int);org.apache.commons.codec.language.DoubleMetaphone.DoubleMetaphoneResult;0/2
+org.apache.commons.codec.language.DoubleMetaphone::handleT(String,DoubleMetaphoneResult,int);org.apache.commons.codec.language.DoubleMetaphone.DoubleMetaphoneResult;0/2
+org.apache.commons.codec.language.DoubleMetaphone::handleX(String,DoubleMetaphoneResult,int);org.apache.commons.codec.language.DoubleMetaphone.DoubleMetaphoneResult;0/2
+org.apache.commons.codec.binary.BaseNCodec::hasData(Context);org.apache.commons.codec.binary.BaseNCodec.Context;0/1
+org.apache.commons.codec.language.DoubleMetaphone::handleAEIOUY(DoubleMetaphoneResult,int);org.apache.commons.codec.language.DoubleMetaphone.DoubleMetaphoneResult;0/1
+org.apache.commons.codec.binary.BaseNCodec::readResults(byte[],int,int,Context);org.apache.commons.codec.binary.BaseNCodec.Context;1/4
+org.apache.commons.codec.binary.BaseNCodec::ensureBufferSize(int,Context);org.apache.commons.codec.binary.BaseNCodec.Context;1/3
+org.apache.commons.codec.language.DoubleMetaphone::handleS(String,DoubleMetaphoneResult,int,boolean);org.apache.commons.codec.language.DoubleMetaphone.DoubleMetaphoneResult;1/3
+org.apache.commons.codec.language.DoubleMetaphone::handleCC(String,DoubleMetaphoneResult,int);org.apache.commons.codec.language.DoubleMetaphone.DoubleMetaphoneResult;1/2
+org.apache.commons.codec.language.DoubleMetaphone::handleR(String,DoubleMetaphoneResult,int,boolean);org.apache.commons.codec.language.DoubleMetaphone.DoubleMetaphoneResult;1/2
+org.apache.commons.codec.language.DoubleMetaphone::handleZ(String,DoubleMetaphoneResult,int,boolean);org.apache.commons.codec.language.DoubleMetaphone.DoubleMetaphoneResult;1/2
+org.apache.commons.codec.language.DoubleMetaphone::handleSC(String,DoubleMetaphoneResult,int);org.apache.commons.codec.language.DoubleMetaphone.DoubleMetaphoneResult;2/4
+org.apache.commons.codec.language.DoubleMetaphone::handleW(String,DoubleMetaphoneResult,int);org.apache.commons.codec.language.DoubleMetaphone.DoubleMetaphoneResult;2/4
