@@ -49,6 +49,16 @@ import org.apache.commons.codec.EncoderException;
  * </p>
  */
 public abstract class BaseNCodec implements BinaryEncoder, BinaryDecoder {
+	protected byte[] lineSeparator;
+	protected int encodeSize;
+	protected int decodeSize;
+	protected byte[] DECODE_TABLE;
+	protected byte[] encodeTable;
+	protected byte[] decodeTable;
+	protected int MASK_4BITS;
+	protected int BYTES_PER_UNENCODED_BLOCK;
+	protected int BYTES_PER_ENCODED_BLOCK;
+	protected int BITS_PER_ENCODED_BYTE;
 
     /**
      * Holds thread context so classes can be thread-safe.

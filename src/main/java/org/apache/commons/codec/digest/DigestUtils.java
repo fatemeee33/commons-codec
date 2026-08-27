@@ -134,7 +134,7 @@ public class DigestUtils {
      *             On error reading from the stream
      * @since 1.14
      */
-    public static byte[] digest(final MessageDigest messageDigest, final Path data, final OpenOption... options)
+    public static byte[] digest(final MessageDigest messageDigest, final Path data, final OpenOption[] options)
         throws IOException {
         return updateDigest(messageDigest, data, options).digest();
     }
@@ -1480,7 +1480,7 @@ public class DigestUtils {
      *             On error reading from the stream
      * @since 1.14
      */
-    public static MessageDigest updateDigest(final MessageDigest digest, final Path path, final OpenOption... options)
+    public static MessageDigest updateDigest(final MessageDigest digest, final Path path, final OpenOption[] options)
         throws IOException {
         try (final BufferedInputStream inputStream = new BufferedInputStream(Files.newInputStream(path, options))) {
             return updateDigest(digest, inputStream);
@@ -1628,7 +1628,7 @@ public class DigestUtils {
      *             On error reading from the stream
      * @since 1.14
      */
-    public byte[] digest(final Path data, final OpenOption... options) throws IOException {
+    public byte[] digest(final Path data, final OpenOption[] options) throws IOException {
         return updateDigest(messageDigest, data, options).digest();
     }
 
@@ -1709,7 +1709,7 @@ public class DigestUtils {
      *             On error reading from the stream
      * @since 1.11
      */
-    public String digestAsHex(final Path data, final OpenOption... options) throws IOException {
+    public String digestAsHex(final Path data, final OpenOption[] options) throws IOException {
         return Hex.encodeHexString(digest(data, options));
     }
 

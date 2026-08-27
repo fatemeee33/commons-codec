@@ -60,9 +60,9 @@ public class Base64 extends BaseNCodec {
      * They are formed by taking a block of 3 octets to form a 24-bit string,
      * which is converted into 4 BASE64 characters.
      */
-    private static final int BITS_PER_ENCODED_BYTE = 6;
-    private static final int BYTES_PER_UNENCODED_BLOCK = 3;
-    private static final int BYTES_PER_ENCODED_BLOCK = 4;
+       
+       
+       
 
     /**
      * This array is a lookup table that translates 6-bit positive integer index values into their "Base64 Alphabet"
@@ -103,17 +103,7 @@ public class Base64 extends BaseNCodec {
      * Thanks to "commons" project in ws.apache.org for this code.
      * http://svn.apache.org/repos/asf/webservices/commons/trunk/modules/util/
      */
-    private static final byte[] DECODE_TABLE = {
-        //   0   1   2   3   4   5   6   7   8   9   A   B   C   D   E   F
-            -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, // 00-0f
-            -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, // 10-1f
-            -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 62, -1, 62, -1, 63, // 20-2f + - /
-            52, 53, 54, 55, 56, 57, 58, 59, 60, 61, -1, -1, -1, -1, -1, -1, // 30-3f 0-9
-            -1,  0,  1,  2,  3,  4,  5,  6,  7,  8,  9, 10, 11, 12, 13, 14, // 40-4f A-O
-            15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, -1, -1, -1, -1, 63, // 50-5f P-Z _
-            -1, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, // 60-6f a-o
-            41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51                      // 70-7a p-z
-    };
+       
 
     /**
      * Base64 uses 6-bit fields.
@@ -121,7 +111,7 @@ public class Base64 extends BaseNCodec {
     /** Mask used to extract 6 bits, used when encoding */
     private static final int MASK_6BITS = 0x3f;
     /** Mask used to extract 4 bits, used when decoding final trailing character. */
-    private static final int MASK_4BITS = 0xf;
+       
     /** Mask used to extract 2 bits, used when decoding final trailing character. */
     private static final int MASK_2BITS = 0x3;
 
@@ -416,27 +406,27 @@ public class Base64 extends BaseNCodec {
      * to decode both STANDARD and URL_SAFE streams, but the encodeTable must be a member variable so we can switch
      * between the two modes.
      */
-    private final byte[] encodeTable;
+      
 
     // Only one decode table currently; keep for consistency with Base32 code
-    private final byte[] decodeTable = DECODE_TABLE;
+      
 
     /**
      * Line separator for encoding. Not used when decoding. Only used if lineLength &gt; 0.
      */
-    private final byte[] lineSeparator;
+      
 
     /**
      * Convenience variable to help us determine when our buffer is going to run out of room and needs resizing.
      * {@code decodeSize = 3 + lineSeparator.length;}
      */
-    private final int decodeSize;
+      
 
     /**
      * Convenience variable to help us determine when our buffer is going to run out of room and needs resizing.
      * {@code encodeSize = 4 + lineSeparator.length;}
      */
-    private final int encodeSize;
+      
 
     /**
      * Creates a Base64 codec used for decoding (all modes) and encoding in URL-unsafe mode.
@@ -449,6 +439,12 @@ public class Base64 extends BaseNCodec {
      * </p>
      */
     public Base64() {
+	DECODE_TABLE = new byte[] {-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,62,-1,62,-1,63,52,53,54,55,56,57,58,59,60,61,-1,-1,-1,-1,-1,-1,-1,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,-1,-1,-1,-1,63,-1,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51};
+	decodeTable = DECODE_TABLE;
+	MASK_4BITS = 0xf;
+	BYTES_PER_UNENCODED_BLOCK = 3;
+	BYTES_PER_ENCODED_BLOCK = 4;
+	BITS_PER_ENCODED_BYTE = 6;
         this(0);
     }
 
@@ -468,6 +464,12 @@ public class Base64 extends BaseNCodec {
      * @since 1.4
      */
     public Base64(final boolean urlSafe) {
+	DECODE_TABLE = new byte[] {-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,62,-1,62,-1,63,52,53,54,55,56,57,58,59,60,61,-1,-1,-1,-1,-1,-1,-1,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,-1,-1,-1,-1,63,-1,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51};
+	decodeTable = DECODE_TABLE;
+	MASK_4BITS = 0xf;
+	BYTES_PER_UNENCODED_BLOCK = 3;
+	BYTES_PER_ENCODED_BLOCK = 4;
+	BITS_PER_ENCODED_BYTE = 6;
         this(MIME_CHUNK_SIZE, CHUNK_SEPARATOR, urlSafe);
     }
 
@@ -491,6 +493,12 @@ public class Base64 extends BaseNCodec {
      * @since 1.4
      */
     public Base64(final int lineLength) {
+	DECODE_TABLE = new byte[] {-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,62,-1,62,-1,63,52,53,54,55,56,57,58,59,60,61,-1,-1,-1,-1,-1,-1,-1,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,-1,-1,-1,-1,63,-1,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51};
+	decodeTable = DECODE_TABLE;
+	MASK_4BITS = 0xf;
+	BYTES_PER_UNENCODED_BLOCK = 3;
+	BYTES_PER_ENCODED_BLOCK = 4;
+	BITS_PER_ENCODED_BYTE = 6;
         this(lineLength, CHUNK_SEPARATOR);
     }
 
@@ -518,6 +526,12 @@ public class Base64 extends BaseNCodec {
      * @since 1.4
      */
     public Base64(final int lineLength, final byte[] lineSeparator) {
+	DECODE_TABLE = new byte[] {-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,62,-1,62,-1,63,52,53,54,55,56,57,58,59,60,61,-1,-1,-1,-1,-1,-1,-1,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,-1,-1,-1,-1,63,-1,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51};
+	decodeTable = DECODE_TABLE;
+	MASK_4BITS = 0xf;
+	BYTES_PER_UNENCODED_BLOCK = 3;
+	BYTES_PER_ENCODED_BLOCK = 4;
+	BITS_PER_ENCODED_BYTE = 6;
         this(lineLength, lineSeparator, false);
     }
 
@@ -549,6 +563,12 @@ public class Base64 extends BaseNCodec {
      * @since 1.4
      */
     public Base64(final int lineLength, final byte[] lineSeparator, final boolean urlSafe) {
+	DECODE_TABLE = new byte[] {-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,62,-1,62,-1,63,52,53,54,55,56,57,58,59,60,61,-1,-1,-1,-1,-1,-1,-1,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,-1,-1,-1,-1,63,-1,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51};
+	decodeTable = DECODE_TABLE;
+	MASK_4BITS = 0xf;
+	BYTES_PER_UNENCODED_BLOCK = 3;
+	BYTES_PER_ENCODED_BLOCK = 4;
+	BITS_PER_ENCODED_BYTE = 6;
         this(lineLength, lineSeparator, urlSafe, DECODING_POLICY_DEFAULT);
     }
 
@@ -582,6 +602,12 @@ public class Base64 extends BaseNCodec {
      */
     public Base64(final int lineLength, final byte[] lineSeparator, final boolean urlSafe,
                   final CodecPolicy decodingPolicy) {
+	DECODE_TABLE = new byte[] {-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,62,-1,62,-1,63,52,53,54,55,56,57,58,59,60,61,-1,-1,-1,-1,-1,-1,-1,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,-1,-1,-1,-1,63,-1,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51};
+	decodeTable = DECODE_TABLE;
+	MASK_4BITS = 0xf;
+	BYTES_PER_UNENCODED_BLOCK = 3;
+	BYTES_PER_ENCODED_BLOCK = 4;
+	BITS_PER_ENCODED_BYTE = 6;
         super(BYTES_PER_UNENCODED_BLOCK, BYTES_PER_ENCODED_BLOCK,
                 lineLength,
                 lineSeparator == null ? 0 : lineSeparator.length,

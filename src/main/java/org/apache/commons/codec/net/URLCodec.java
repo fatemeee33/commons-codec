@@ -250,7 +250,7 @@ public class URLCodec implements BinaryEncoder, BinaryDecoder, StringEncoder, St
             return null;
         }
         try {
-            return encode(str, getDefaultCharset());
+            return encode(str, getCharset());
         } catch (final UnsupportedEncodingException e) {
             throw new EncoderException(e.getMessage(), e);
         }
@@ -296,7 +296,7 @@ public class URLCodec implements BinaryEncoder, BinaryDecoder, StringEncoder, St
             return null;
         }
         try {
-            return decode(str, getDefaultCharset());
+            return decode(str, getCharset());
         } catch (final UnsupportedEncodingException e) {
             throw new DecoderException(e.getMessage(), e);
         }
@@ -355,7 +355,7 @@ public class URLCodec implements BinaryEncoder, BinaryDecoder, StringEncoder, St
      *
      * @return the default string charset.
      */
-    public String getDefaultCharset() {
+    public String getCharset() {
         return this.charset;
     }
 
@@ -367,7 +367,7 @@ public class URLCodec implements BinaryEncoder, BinaryDecoder, StringEncoder, St
      * @deprecated Use {@link #getDefaultCharset()}, will be removed in 2.0.
      */
     @Deprecated
-    public String getEncoding() {
+    public String getCharset() {
         return this.charset;
     }
 

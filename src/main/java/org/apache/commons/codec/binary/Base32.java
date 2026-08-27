@@ -49,27 +49,16 @@ public class Base32 extends BaseNCodec {
      * They are formed by taking a block of five octets to form a 40-bit string,
      * which is converted into eight BASE32 characters.
      */
-    private static final int BITS_PER_ENCODED_BYTE = 5;
-    private static final int BYTES_PER_ENCODED_BLOCK = 8;
-    private static final int BYTES_PER_UNENCODED_BLOCK = 5;
+       
+       
+       
 
     /**
      * This array is a lookup table that translates Unicode characters drawn from the "Base32 Alphabet" (as specified
      * in Table 3 of RFC 4648) into their 5-bit positive integer equivalents. Characters that are not in the Base32
      * alphabet but fall within the bounds of the array are translated to -1.
      */
-    private static final byte[] DECODE_TABLE = {
-         //  0   1   2   3   4   5   6   7   8   9   A   B   C   D   E   F
-            -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, // 00-0f
-            -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, // 10-1f
-            -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, // 20-2f
-            -1, -1, 26, 27, 28, 29, 30, 31, -1, -1, -1, -1, -1, -1, -1, -1, // 30-3f 2-7
-            -1,  0,  1,  2,  3,  4,  5,  6,  7,  8,  9, 10, 11, 12, 13, 14, // 40-4f A-O
-            15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,                     // 50-5a P-Z
-                                                        -1, -1, -1, -1, -1, // 5b-5f
-            -1,  0,  1,  2,  3,  4,  5,  6,  7,  8,  9, 10, 11, 12, 13, 14, // 60-6f a-o
-            15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,                     // 70-7a p-z
-    };
+       
 
     /**
      * This array is a lookup table that translates 5-bit positive integer index values into their "Base32 Alphabet"
@@ -133,28 +122,28 @@ public class Base32 extends BaseNCodec {
      * Convenience variable to help us determine when our buffer is going to run out of room and needs resizing.
      * {@code decodeSize = {@link #BYTES_PER_ENCODED_BLOCK} - 1 + lineSeparator.length;}
      */
-    private final int decodeSize;
+      
 
     /**
      * Decode table to use.
      */
-    private final byte[] decodeTable;
+      
 
     /**
      * Convenience variable to help us determine when our buffer is going to run out of room and needs resizing.
      * {@code encodeSize = {@link #BYTES_PER_ENCODED_BLOCK} + lineSeparator.length;}
      */
-    private final int encodeSize;
+      
 
     /**
      * Encode table to use.
      */
-    private final byte[] encodeTable;
+      
 
     /**
      * Line separator for encoding. Not used when decoding. Only used if lineLength &gt; 0.
      */
-    private final byte[] lineSeparator;
+      
 
     /**
      * Creates a Base32 codec used for decoding and encoding.
@@ -164,6 +153,10 @@ public class Base32 extends BaseNCodec {
      *
      */
     public Base32() {
+	DECODE_TABLE = new byte[] {-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,26,27,28,29,30,31,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,-1,-1,-1,-1,-1,-1,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,};
+	BYTES_PER_UNENCODED_BLOCK = 5;
+	BYTES_PER_ENCODED_BLOCK = 8;
+	BITS_PER_ENCODED_BYTE = 5;
         this(false);
     }
 
@@ -175,6 +168,10 @@ public class Base32 extends BaseNCodec {
      * @param useHex if {@code true} then use Base32 Hex alphabet
      */
     public Base32(final boolean useHex) {
+	DECODE_TABLE = new byte[] {-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,26,27,28,29,30,31,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,-1,-1,-1,-1,-1,-1,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,};
+	BYTES_PER_UNENCODED_BLOCK = 5;
+	BYTES_PER_ENCODED_BLOCK = 8;
+	BITS_PER_ENCODED_BYTE = 5;
         this(0, null, useHex, PAD_DEFAULT);
     }
 
@@ -187,6 +184,10 @@ public class Base32 extends BaseNCodec {
      * @param padding byte used as padding byte.
      */
     public Base32(final boolean useHex, final byte padding) {
+	DECODE_TABLE = new byte[] {-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,26,27,28,29,30,31,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,-1,-1,-1,-1,-1,-1,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,};
+	BYTES_PER_UNENCODED_BLOCK = 5;
+	BYTES_PER_ENCODED_BLOCK = 8;
+	BITS_PER_ENCODED_BYTE = 5;
         this(0, null, useHex, padding);
     }
 
@@ -198,6 +199,10 @@ public class Base32 extends BaseNCodec {
      * @param pad byte used as padding byte.
      */
     public Base32(final byte pad) {
+	DECODE_TABLE = new byte[] {-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,26,27,28,29,30,31,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,-1,-1,-1,-1,-1,-1,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,};
+	BYTES_PER_UNENCODED_BLOCK = 5;
+	BYTES_PER_ENCODED_BLOCK = 8;
+	BITS_PER_ENCODED_BYTE = 5;
         this(false, pad);
     }
 
@@ -213,6 +218,10 @@ public class Base32 extends BaseNCodec {
      *            decoding.
      */
     public Base32(final int lineLength) {
+	DECODE_TABLE = new byte[] {-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,26,27,28,29,30,31,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,-1,-1,-1,-1,-1,-1,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,};
+	BYTES_PER_UNENCODED_BLOCK = 5;
+	BYTES_PER_ENCODED_BLOCK = 8;
+	BITS_PER_ENCODED_BYTE = 5;
         this(lineLength, CHUNK_SEPARATOR);
     }
 
@@ -235,6 +244,10 @@ public class Base32 extends BaseNCodec {
      *             Thrown when the {@code lineSeparator} contains Base32 characters.
      */
     public Base32(final int lineLength, final byte[] lineSeparator) {
+	DECODE_TABLE = new byte[] {-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,26,27,28,29,30,31,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,-1,-1,-1,-1,-1,-1,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,};
+	BYTES_PER_UNENCODED_BLOCK = 5;
+	BYTES_PER_ENCODED_BLOCK = 8;
+	BITS_PER_ENCODED_BYTE = 5;
         this(lineLength, lineSeparator, false, PAD_DEFAULT);
     }
 
@@ -260,6 +273,10 @@ public class Base32 extends BaseNCodec {
      *             lineLength &gt; 0 and lineSeparator is null.
      */
     public Base32(final int lineLength, final byte[] lineSeparator, final boolean useHex) {
+	DECODE_TABLE = new byte[] {-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,26,27,28,29,30,31,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,-1,-1,-1,-1,-1,-1,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,};
+	BYTES_PER_UNENCODED_BLOCK = 5;
+	BYTES_PER_ENCODED_BLOCK = 8;
+	BITS_PER_ENCODED_BYTE = 5;
         this(lineLength, lineSeparator, useHex, PAD_DEFAULT);
     }
 
@@ -286,6 +303,10 @@ public class Base32 extends BaseNCodec {
      *             lineLength &gt; 0 and lineSeparator is null.
      */
     public Base32(final int lineLength, final byte[] lineSeparator, final boolean useHex, final byte padding) {
+	DECODE_TABLE = new byte[] {-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,26,27,28,29,30,31,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,-1,-1,-1,-1,-1,-1,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,};
+	BYTES_PER_UNENCODED_BLOCK = 5;
+	BYTES_PER_ENCODED_BLOCK = 8;
+	BITS_PER_ENCODED_BYTE = 5;
         this(lineLength, lineSeparator, useHex, padding, DECODING_POLICY_DEFAULT);
     }
 
@@ -315,6 +336,10 @@ public class Base32 extends BaseNCodec {
      */
     public Base32(final int lineLength, final byte[] lineSeparator, final boolean useHex,
                   final byte padding, final CodecPolicy decodingPolicy) {
+	DECODE_TABLE = new byte[] {-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,26,27,28,29,30,31,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,-1,-1,-1,-1,-1,-1,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,};
+	BYTES_PER_UNENCODED_BLOCK = 5;
+	BYTES_PER_ENCODED_BLOCK = 8;
+	BITS_PER_ENCODED_BYTE = 5;
         super(BYTES_PER_UNENCODED_BLOCK, BYTES_PER_ENCODED_BLOCK, lineLength,
                 lineSeparator == null ? 0 : lineSeparator.length, padding, decodingPolicy);
         if (useHex) {

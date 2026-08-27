@@ -41,6 +41,11 @@ import org.apache.commons.codec.binary.StringUtils;
  * @since 1.3
  */
 abstract class RFC1522Codec {
+	protected byte SPACE;
+	protected BitSet PRINTABLE_CHARS;
+	protected Charset charset;
+	protected CodecPolicy decodingPolicy;
+	protected CodecPolicy DECODING_POLICY_DEFAULT;
 
     /** Separator. */
     protected static final char SEP = '?';
@@ -74,9 +79,9 @@ abstract class RFC1522Codec {
         buffer.append(PREFIX);
         buffer.append(charset);
         buffer.append(SEP);
-        buffer.append(this.getEncoding());
+        buffer.append(this.decode());
         buffer.append(SEP);
-        buffer.append(StringUtils.newStringUsAscii(this.doEncoding(text.getBytes(charset))));
+        buffer.append(StringUtils.newStringUsAscii(this.decode(text.getBytes(charset))));
         buffer.append(POSTFIX);
         return buffer.toString();
     }
@@ -145,13 +150,13 @@ abstract class RFC1522Codec {
             throw new DecoderException("RFC 1522 violation: encoding token not found");
         }
         final String encoding = text.substring(from, to);
-        if (!getEncoding().equalsIgnoreCase(encoding)) {
+        if (!decode().equalsIgnoreCase(encoding)) {
             throw new DecoderException("This codec cannot decode " + encoding + " encoded content");
         }
         from = to + 1;
         to = text.indexOf(SEP, from);
         byte[] data = StringUtils.getBytesUsAscii(text.substring(from, to));
-        data = doDecoding(data);
+        data = decode(data);
         return new String(data, charset);
     }
 
@@ -160,7 +165,7 @@ abstract class RFC1522Codec {
      *
      * @return name of the codec
      */
-    protected abstract String getEncoding();
+    protected abstract String decode();
 
     /**
      * Encodes an array of bytes using the defined encoding scheme.
@@ -171,7 +176,7 @@ abstract class RFC1522Codec {
      * @throws EncoderException
      *             thrown if the Encoder encounters a failure condition during the encoding process.
      */
-    protected abstract byte[] doEncoding(byte[] bytes) throws EncoderException;
+    protected abstract byte[] decode(byte[] bytes) throws EncoderException;
 
     /**
      * Decodes an array of bytes using the defined encoding scheme.
@@ -182,5 +187,5 @@ abstract class RFC1522Codec {
      * @throws DecoderException
      *             A decoder exception is thrown if a Decoder encounters a failure condition during the decode process.
      */
-    protected abstract byte[] doDecoding(byte[] bytes) throws DecoderException;
+    protected abstract byte[] decode(byte[] bytes) throws DecoderException;
 }

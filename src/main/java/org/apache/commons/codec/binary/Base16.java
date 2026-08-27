@@ -48,9 +48,9 @@ public class Base16 extends BaseNCodec {
      * They are formed by taking an 8-bit group,
      * which is converted into two BASE16 characters.
      */
-    private static final int BITS_PER_ENCODED_BYTE = 4;
-    private static final int BYTES_PER_ENCODED_BLOCK = 2;
-    private static final int BYTES_PER_UNENCODED_BLOCK = 1;
+       
+       
+       
 
     /**
      * This array is a lookup table that translates Unicode characters drawn from the "Base16 Alphabet" (as specified
@@ -101,22 +101,26 @@ public class Base16 extends BaseNCodec {
     };
 
     /** Mask used to extract 4 bits, used when decoding character. */
-    private static final int MASK_4BITS = 0x0f;
+       
 
     /**
      * Decode table to use.
      */
-    private final byte[] decodeTable;
+      
 
     /**
      * Encode table to use.
      */
-    private final byte[] encodeTable;
+      
 
     /**
      * Creates a Base16 codec used for decoding and encoding.
      */
     public Base16() {
+	MASK_4BITS = 0x0f;
+	BYTES_PER_UNENCODED_BLOCK = 1;
+	BYTES_PER_ENCODED_BLOCK = 2;
+	BITS_PER_ENCODED_BYTE = 4;
         this(false);
     }
 
@@ -126,6 +130,10 @@ public class Base16 extends BaseNCodec {
      * @param lowerCase if {@code true} then use a lower-case Base16 alphabet.
      */
     public Base16(final boolean lowerCase) {
+	MASK_4BITS = 0x0f;
+	BYTES_PER_UNENCODED_BLOCK = 1;
+	BYTES_PER_ENCODED_BLOCK = 2;
+	BITS_PER_ENCODED_BYTE = 4;
         this(lowerCase, DECODING_POLICY_DEFAULT);
     }
 
@@ -136,6 +144,10 @@ public class Base16 extends BaseNCodec {
      * @param decodingPolicy Decoding policy.
      */
     public Base16(final boolean lowerCase, final CodecPolicy decodingPolicy) {
+	MASK_4BITS = 0x0f;
+	BYTES_PER_UNENCODED_BLOCK = 1;
+	BYTES_PER_ENCODED_BLOCK = 2;
+	BITS_PER_ENCODED_BYTE = 4;
         super(BYTES_PER_UNENCODED_BLOCK, BYTES_PER_ENCODED_BLOCK, 0, 0,
                 PAD_DEFAULT, decodingPolicy);
         if (lowerCase) {

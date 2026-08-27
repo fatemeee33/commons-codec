@@ -561,7 +561,7 @@ public class QuotedPrintableCodec implements BinaryEncoder, BinaryDecoder, Strin
      *
      * @return the default Charset name
      */
-    public String getDefaultCharset() {
+    public String getCharsetName() {
         return this.charset.name();
     }
 

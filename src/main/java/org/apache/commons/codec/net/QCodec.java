@@ -54,12 +54,12 @@ public class QCodec extends RFC1522Codec implements StringEncoder, StringDecoder
     /**
      * The default Charset used for string decoding and encoding.
      */
-    private final Charset charset;
+      
 
     /**
      * BitSet of printable characters as defined in RFC 1522.
      */
-    private static final BitSet PRINTABLE_CHARS = new BitSet(256);
+       
     // Static initializer for printable chars collection
     static {
         // alpha characters
@@ -104,7 +104,7 @@ public class QCodec extends RFC1522Codec implements StringEncoder, StringDecoder
         PRINTABLE_CHARS.set('~');
     }
 
-    private static final byte SPACE = 32;
+       
 
     private static final byte UNDERSCORE = 95;
 
@@ -114,6 +114,8 @@ public class QCodec extends RFC1522Codec implements StringEncoder, StringDecoder
      * Default constructor.
      */
     public QCodec() {
+	SPACE = 32;
+	PRINTABLE_CHARS = newBitSet(256);
         this(StandardCharsets.UTF_8);
     }
 
@@ -127,6 +129,8 @@ public class QCodec extends RFC1522Codec implements StringEncoder, StringDecoder
      * @since 1.7
      */
     public QCodec(final Charset charset) {
+	SPACE = 32;
+	PRINTABLE_CHARS = newBitSet(256);
         this.charset = charset;
     }
 
@@ -141,6 +145,8 @@ public class QCodec extends RFC1522Codec implements StringEncoder, StringDecoder
      * @see <a href="http://download.oracle.com/javase/7/docs/api/java/nio/charset/Charset.html">Standard charsets</a>
      */
     public QCodec(final String charsetName) {
+	SPACE = 32;
+	PRINTABLE_CHARS = newBitSet(256);
         this(Charset.forName(charsetName));
     }
 
@@ -333,7 +339,7 @@ public class QCodec extends RFC1522Codec implements StringEncoder, StringDecoder
      *
      * @return the default Charset name
      */
-    public String getDefaultCharset() {
+    public String getCharsetName() {
         return this.charset.name();
     }
 

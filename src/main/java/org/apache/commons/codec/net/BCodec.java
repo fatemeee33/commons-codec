@@ -51,23 +51,24 @@ public class BCodec extends RFC1522Codec implements StringEncoder, StringDecoder
     /**
      * The default decoding policy.
      */
-    private static final CodecPolicy DECODING_POLICY_DEFAULT = CodecPolicy.LENIENT;
+       
 
     /**
      * The default Charset used for string decoding and encoding.
      */
-    private final Charset charset;
+      
 
     /**
      * If true then decoding should throw an exception for impossible combinations of bits at the
      * end of the byte input. The default is to decode as much of them as possible.
      */
-    private final CodecPolicy decodingPolicy;
+      
 
     /**
      * Default constructor.
      */
     public BCodec() {
+	DECODING_POLICY_DEFAULT = CodecPolicy.LENIENT;
         this(StandardCharsets.UTF_8);
     }
 
@@ -81,6 +82,7 @@ public class BCodec extends RFC1522Codec implements StringEncoder, StringDecoder
      * @since 1.7
      */
     public BCodec(final Charset charset) {
+	DECODING_POLICY_DEFAULT = CodecPolicy.LENIENT;
         this(charset, DECODING_POLICY_DEFAULT);
     }
 
@@ -95,6 +97,7 @@ public class BCodec extends RFC1522Codec implements StringEncoder, StringDecoder
      * @since 1.15
      */
     public BCodec(final Charset charset, final CodecPolicy decodingPolicy) {
+	DECODING_POLICY_DEFAULT = CodecPolicy.LENIENT;
         this.charset = charset;
         this.decodingPolicy = decodingPolicy;
     }
@@ -110,6 +113,7 @@ public class BCodec extends RFC1522Codec implements StringEncoder, StringDecoder
      * @see <a href="http://download.oracle.com/javase/7/docs/api/java/nio/charset/Charset.html">Standard charsets</a>
      */
     public BCodec(final String charsetName) {
+	DECODING_POLICY_DEFAULT = CodecPolicy.LENIENT;
         this(Charset.forName(charsetName));
     }
 
@@ -289,7 +293,7 @@ public class BCodec extends RFC1522Codec implements StringEncoder, StringDecoder
      *
      * @return the default Charset name
      */
-    public String getDefaultCharset() {
+    public String getCharsetName() {
         return this.charset.name();
     }
 }

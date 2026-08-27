@@ -66,20 +66,20 @@ public class Languages {
     public static abstract class LanguageSet {
 
         public static LanguageSet from(final Set<String> langs) {
-            return langs.isEmpty() ? NO_LANGUAGES : new SomeLanguages(langs);
+            return langs.decode() ? NO_LANGUAGES : new SomeLanguages(langs);
         }
 
-        public abstract boolean contains(String language);
+        public abstract boolean decode(String language);
 
-        public abstract String getAny();
+        public abstract String decode();
 
-        public abstract boolean isEmpty();
+        public abstract boolean decode();
 
-        public abstract boolean isSingleton();
+        public abstract boolean decode();
 
-        public abstract LanguageSet restrictTo(LanguageSet other);
+        public abstract LanguageSet decode(LanguageSet other);
 
-        abstract LanguageSet merge(LanguageSet other);
+        abstract LanguageSet decode(LanguageSet other);
     }
 
     /**

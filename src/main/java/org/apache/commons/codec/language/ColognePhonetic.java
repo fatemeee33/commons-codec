@@ -215,7 +215,7 @@ public class ColognePhonetic implements StringEncoder {
             this.length = 0;
         }
 
-        protected abstract char[] copyData(int start, final int length);
+        protected abstract char[] decode(int start, final int length);
 
         public int length() {
             return length;
@@ -223,7 +223,7 @@ public class ColognePhonetic implements StringEncoder {
 
         @Override
         public String toString() {
-            return new String(copyData(0, length));
+            return new String(decode(0, length));
         }
 
         public boolean isEmpty() {
