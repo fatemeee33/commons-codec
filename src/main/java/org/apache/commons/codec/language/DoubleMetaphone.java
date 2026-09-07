@@ -278,30 +278,30 @@ public class DoubleMetaphone implements StringEncoder {
         if (conditionC0(value, index)) {  // very confusing, moved out
             result.append('K');
             index += 2;
-        } else if (index == 0 && contains(value, index, 6, "CAESAR")) {
+        } else if (index == 0 && contains(value, index, 6, new String[]{"CAESAR"})) {
             result.append('S');
             index += 2;
-        } else if (contains(value, index, 2, "CH")) {
+        } else if (contains(value, index, 2, new String[]{"CH"})) {
             index = handleCH(value, result, index);
-        } else if (contains(value, index, 2, "CZ") &&
-                   !contains(value, index - 2, 4, "WICZ")) {
+        } else if (contains(value, index, 2, new String[]{"CZ"}) &&
+                   !contains(value, index - 2, 4, new String[]{"WICZ"})) {
             //-- "Czerny" --//
             result.append('S', 'X');
             index += 2;
-        } else if (contains(value, index + 1, 3, "CIA")) {
+        } else if (contains(value, index + 1, 3, new String[]{"CIA"})) {
             //-- "focaccia" --//
             result.append('X');
             index += 3;
-        } else if (contains(value, index, 2, "CC") &&
+        } else if (contains(value, index, 2, new String[]{"CC"}) &&
                    !(index == 1 && charAt(value, 0) == 'M')) {
             //-- double "cc" but not "McClelland" --//
             return handleCC(value, result, index);
-        } else if (contains(value, index, 2, "CK", "CG", "CQ")) {
+        } else if (contains(value, index, 2, new String[]{"CK", "CG", "CQ"})) {
             result.append('K');
             index += 2;
-        } else if (contains(value, index, 2, "CI", "CE", "CY")) {
+        } else if (contains(value, index, 2, new String[]{"CI", "CE", "CY"})) {
             //-- Italian vs. English --//
-            if (contains(value, index, 3, "CIO", "CIE", "CIA")) {
+            if (contains(value, index, 3, new String[]{"CIO", "CIE", "CIA"})) {
                 result.append('S', 'X');
             } else {
                 result.append('S');
@@ -309,11 +309,11 @@ public class DoubleMetaphone implements StringEncoder {
             index += 2;
         } else {
             result.append('K');
-            if (contains(value, index + 1, 2, " C", " Q", " G")) {
+            if (contains(value, index + 1, 2, new String[]{" C", " Q", " G"})) {
                 //-- Mac Caffrey, Mac Gregor --//
                 index += 3;
-            } else if (contains(value, index + 1, 1, "C", "K", "Q") &&
-                       !contains(value, index + 1, 2, "CE", "CI")) {
+            } else if (contains(value, index + 1, 1, new String[]{"C", "K", "Q"}) &&
+                       !contains(value, index + 1, 2, new String[]{"CE", "CI"})) {
                 index += 2;
             } else {
                 index++;
@@ -327,11 +327,11 @@ public class DoubleMetaphone implements StringEncoder {
      * Handles 'CC' cases.
      */
     private int handleCC(final String value, final DoubleMetaphoneResult result, int index) {
-        if (contains(value, index + 2, 1, "I", "E", "H") &&
-            !contains(value, index + 2, 2, "HU")) {
+        if (contains(value, index + 2, 1, new String[]{"I", "E", "H"}) &&
+            !contains(value, index + 2, 2, new String[]{"HU"})) {
             //-- "bellocchio" but not "bacchus" --//
             if ((index == 1 && charAt(value, index - 1) == 'A') ||
-                contains(value, index - 1, 5, "UCCEE", "UCCES")) {
+                contains(value, index - 1, 5, new String[]{"UCCEE", "UCCES"})) {
                 //-- "accident", "accede", "succeed" --//
                 result.append("KS");
             } else {
@@ -351,7 +351,7 @@ public class DoubleMetaphone implements StringEncoder {
      * Handles 'CH' cases.
      */
     private int handleCH(final String value, final DoubleMetaphoneResult result, final int index) {
-        if (index > 0 && contains(value, index, 4, "CHAE")) {   // Michael
+        if (index > 0 && contains(value, index, 4, new String[]{"CHAE"})) {   // Michael
             result.append('K', 'X');
             return index + 2;
         }
@@ -366,7 +366,7 @@ public class DoubleMetaphone implements StringEncoder {
             return index + 2;
         }
         if (index > 0) {
-            if (contains(value, 0, 2, "MC")) {
+            if (contains(value, 0, 2, new String[]{"MC"})) {
                 result.append('K');
             } else {
                 result.append('X', 'K');
@@ -381,9 +381,9 @@ public class DoubleMetaphone implements StringEncoder {
      * Handles 'D' cases.
      */
     private int handleD(final String value, final DoubleMetaphoneResult result, int index) {
-        if (contains(value, index, 2, "DG")) {
+        if (contains(value, index, 2, new String[]{"DG"})) {
             //-- "Edge" --//
-            if (contains(value, index + 2, 1, "I", "E", "Y")) {
+            if (contains(value, index + 2, 1, new String[]{"I", "E", "Y"})) {
                 result.append('J');
                 index += 3;
                 //-- "Edgar" --//
@@ -391,7 +391,7 @@ public class DoubleMetaphone implements StringEncoder {
                 result.append("TK");
                 index += 2;
             }
-        } else if (contains(value, index, 2, "DT", "DD")) {
+        } else if (contains(value, index, 2, new String[]{"DT", "DD"})) {
             result.append('T');
             index += 2;
         } else {
@@ -411,14 +411,14 @@ public class DoubleMetaphone implements StringEncoder {
         } else if (charAt(value, index + 1) == 'N') {
             if (index == 1 && isVowel(charAt(value, 0)) && !slavoGermanic) {
                 result.append("KN", "N");
-            } else if (!contains(value, index + 2, 2, "EY") &&
+            } else if (!contains(value, index + 2, 2, new String[]{"EY"}) &&
                        charAt(value, index + 1) != 'Y' && !slavoGermanic) {
                 result.append("N", "KN");
             } else {
                 result.append("KN");
             }
             index = index + 2;
-        } else if (contains(value, index + 1, 2, "LI") && !slavoGermanic) {
+        } else if (contains(value, index + 1, 2, new String[]{"LI"}) && !slavoGermanic) {
             result.append("KL", "L");
             index += 2;
         } else if (index == 0 &&
@@ -427,23 +427,23 @@ public class DoubleMetaphone implements StringEncoder {
             //-- -ges-, -gep-, -gel-, -gie- at beginning --//
             result.append('K', 'J');
             index += 2;
-        } else if ((contains(value, index + 1, 2, "ER") ||
+        } else if ((contains(value, index + 1, 2, new String[]{"ER"}) ||
                     charAt(value, index + 1) == 'Y') &&
-                   !contains(value, 0, 6, "DANGER", "RANGER", "MANGER") &&
-                   !contains(value, index - 1, 1, "E", "I") &&
-                   !contains(value, index - 1, 3, "RGY", "OGY")) {
+                   !contains(value, 0, 6, new String[]{"DANGER", "RANGER", "MANGER"}) &&
+                   !contains(value, index - 1, 1, new String[]{"E", "I"}) &&
+                   !contains(value, index - 1, 3, new String[]{"RGY", "OGY"})) {
             //-- -ger-, -gy- --//
             result.append('K', 'J');
             index += 2;
-        } else if (contains(value, index + 1, 1, "E", "I", "Y") ||
-                   contains(value, index - 1, 4, "AGGI", "OGGI")) {
+        } else if (contains(value, index + 1, 1, new String[]{"E", "I", "Y"}) ||
+                   contains(value, index - 1, 4, new String[]{"AGGI", "OGGI"})) {
             //-- Italian "biaggi" --//
-            if (contains(value, 0 ,4, "VAN ", "VON ") ||
-                contains(value, 0, 3, "SCH") ||
-                contains(value, index + 1, 2, "ET")) {
+            if (contains(value, 0, 4, new String[]{"VAN ", "VON "}) ||
+                contains(value, 0, 3, new String[]{"SCH"}) ||
+                contains(value, index + 1, 2, new String[]{"ET"})) {
                 //-- obvious germanic --//
                 result.append('K');
-            } else if (contains(value, index + 1, 3, "IER")) {
+            } else if (contains(value, index + 1, 3, new String[]{"IER"})) {
                 result.append('J');
             } else {
                 result.append('J', 'K');
@@ -473,14 +473,14 @@ public class DoubleMetaphone implements StringEncoder {
                 result.append('K');
             }
             index += 2;
-        } else if ((index > 1 && contains(value, index - 2, 1, "B", "H", "D")) ||
-                   (index > 2 && contains(value, index - 3, 1, "B", "H", "D")) ||
-                   (index > 3 && contains(value, index - 4, 1, "B", "H"))) {
+        } else if ((index > 1 && contains(value, index - 2, 1, new String[]{"B", "H", "D"})) ||
+                   (index > 2 && contains(value, index - 3, 1, new String[]{"B", "H", "D"})) ||
+                   (index > 3 && contains(value, index - 4, 1, new String[]{"B", "H"}))) {
             //-- Parker's rule (with some further refinements) - "hugh"
             index += 2;
         } else {
             if (index > 2 && charAt(value, index - 1) == 'U' &&
-                contains(value, index - 3, 1, "C", "G", "L", "R", "T")) {
+                contains(value, index - 3, 1, new String[]{"C", "G", "L", "R", "T"})) {
                 //-- "laugh", "McLaughlin", "cough", "gough", "rough", "tough"
                 result.append('F');
             } else if (index > 0 && charAt(value, index - 1) != 'I') {
@@ -512,17 +512,17 @@ public class DoubleMetaphone implements StringEncoder {
      */
     private int handleJ(final String value, final DoubleMetaphoneResult result, int index,
                         final boolean slavoGermanic) {
-        if (contains(value, index, 4, "JOSE") || contains(value, 0, 4, "SAN ")) {
+        if (contains(value, index, 4, new String[]{"JOSE"}) || contains(value, 0, 4, new String[]{"SAN "})) {
                 //-- obvious Spanish, "Jose", "San Jacinto" --//
                 if ((index == 0 && (charAt(value, index + 4) == ' ') ||
-                     value.length() == 4) || contains(value, 0, 4, "SAN ")) {
+                     value.length() == 4) || contains(value, 0, 4, new String[]{"SAN "})) {
                     result.append('H');
                 } else {
                     result.append('J', 'H');
                 }
                 index++;
             } else {
-                if (index == 0 && !contains(value, index, 4, "JOSE")) {
+                if (index == 0 && !contains(value, index, 4, new String[]{"JOSE"})) {
                     result.append('J', 'A');
                 } else if (isVowel(charAt(value, index - 1)) && !slavoGermanic &&
                            (charAt(value, index + 1) == 'A' || charAt(value, index + 1) == 'O')) {
@@ -530,7 +530,7 @@ public class DoubleMetaphone implements StringEncoder {
                 } else if (index == value.length() - 1) {
                     result.append('J', ' ');
                 } else if (!contains(value, index + 1, 1, L_T_K_S_N_M_B_Z) &&
-                           !contains(value, index - 1, 1, "S", "K", "L")) {
+                           !contains(value, index - 1, 1, new String[]{"S", "K", "L"})) {
                     result.append('J');
                 }
 
@@ -570,7 +570,7 @@ public class DoubleMetaphone implements StringEncoder {
             index += 2;
         } else {
             result.append('P');
-            index = contains(value, index + 1, 1, "P", "B") ? index + 2 : index + 1;
+            index = contains(value, index + 1, 1, new String[]{"P", "B"}) ? index + 2 : index + 1;
         }
         return index;
     }
@@ -581,8 +581,8 @@ public class DoubleMetaphone implements StringEncoder {
     private int handleR(final String value, final DoubleMetaphoneResult result, final int index,
                         final boolean slavoGermanic) {
         if (index == value.length() - 1 && !slavoGermanic &&
-            contains(value, index - 2, 2, "IE") &&
-            !contains(value, index - 4, 2, "ME", "MA")) {
+            contains(value, index - 2, 2, new String[]{"IE"}) &&
+            !contains(value, index - 4, 2, new String[]{"ME", "MA"})) {
             result.appendAlternate('R');
         } else {
             result.append('R');
@@ -595,22 +595,22 @@ public class DoubleMetaphone implements StringEncoder {
      */
     private int handleS(final String value, final DoubleMetaphoneResult result, int index,
                         final boolean slavoGermanic) {
-        if (contains(value, index - 1, 3, "ISL", "YSL")) {
+        if (contains(value, index - 1, 3, new String[]{"ISL", "YSL"})) {
             //-- special cases "island", "isle", "carlisle", "carlysle" --//
             index++;
-        } else if (index == 0 && contains(value, index, 5, "SUGAR")) {
+        } else if (index == 0 && contains(value, index, 5, new String[]{"SUGAR"})) {
             //-- special case "sugar-" --//
             result.append('X', 'S');
             index++;
-        } else if (contains(value, index, 2, "SH")) {
-            if (contains(value, index + 1, 4, "HEIM", "HOEK", "HOLM", "HOLZ")) {
+        } else if (contains(value, index, 2, new String[]{"SH"})) {
+            if (contains(value, index + 1, 4, new String[]{"HEIM", "HOEK", "HOLM", "HOLZ"})) {
                 //-- germanic --//
                 result.append('S');
             } else {
                 result.append('X');
             }
             index += 2;
-        } else if (contains(value, index, 3, "SIO", "SIA") || contains(value, index, 4, "SIAN")) {
+        } else if (contains(value, index, 3, new String[]{"SIO", "SIA"}) || contains(value, index, 4, new String[]{"SIAN"})) {
             //-- Italian and Armenian --//
             if (slavoGermanic) {
                 result.append('S');
@@ -618,24 +618,24 @@ public class DoubleMetaphone implements StringEncoder {
                 result.append('S', 'X');
             }
             index += 3;
-        } else if ((index == 0 && contains(value, index + 1, 1, "M", "N", "L", "W")) ||
-                   contains(value, index + 1, 1, "Z")) {
+        } else if ((index == 0 && contains(value, index + 1, 1, new String[]{"M", "N", "L", "W"})) ||
+                   contains(value, index + 1, 1, new String[]{"Z"})) {
             //-- german & anglicisations, e.g. "smith" match "schmidt" //
             // "snider" match "schneider" --//
             //-- also, -sz- in slavic language although in hungarian it //
             //   is pronounced "s" --//
             result.append('S', 'X');
-            index = contains(value, index + 1, 1, "Z") ? index + 2 : index + 1;
-        } else if (contains(value, index, 2, "SC")) {
+            index = contains(value, index + 1, 1, new String[]{"Z"}) ? index + 2 : index + 1;
+        } else if (contains(value, index, 2, new String[]{"SC"})) {
             index = handleSC(value, result, index);
         } else {
-            if (index == value.length() - 1 && contains(value, index - 2, 2, "AI", "OI")) {
+            if (index == value.length() - 1 && contains(value, index - 2, 2, new String[]{"AI", "OI"})) {
                 //-- french e.g. "resnais", "artois" --//
                 result.appendAlternate('S');
             } else {
                 result.append('S');
             }
-            index = contains(value, index + 1, 1, "S", "Z") ? index + 2 : index + 1;
+            index = contains(value, index + 1, 1, new String[]{"S", "Z"}) ? index + 2 : index + 1;
         }
         return index;
     }
@@ -646,9 +646,9 @@ public class DoubleMetaphone implements StringEncoder {
     private int handleSC(final String value, final DoubleMetaphoneResult result, final int index) {
         if (charAt(value, index + 2) == 'H') {
             //-- Schlesinger's rule --//
-            if (contains(value, index + 3, 2, "OO", "ER", "EN", "UY", "ED", "EM")) {
+            if (contains(value, index + 3, 2, new String[]{"OO", "ER", "EN", "UY", "ED", "EM"})) {
                 //-- Dutch origin, e.g. "school", "schooner" --//
-                if (contains(value, index + 3, 2, "ER", "EN")) {
+                if (contains(value, index + 3, 2, new String[]{"ER", "EN"})) {
                     //-- "schermerhorn", "schenker" --//
                     result.append("X", "SK");
                 } else {
@@ -661,7 +661,7 @@ public class DoubleMetaphone implements StringEncoder {
                     result.append('X');
                 }
             }
-        } else if (contains(value, index + 2, 1, "I", "E", "Y")) {
+        } else if (contains(value, index + 2, 1, new String[]{"I", "E", "Y"})) {
             result.append('S');
         } else {
             result.append("SK");
@@ -673,17 +673,17 @@ public class DoubleMetaphone implements StringEncoder {
      * Handles 'T' cases.
      */
     private int handleT(final String value, final DoubleMetaphoneResult result, int index) {
-        if (contains(value, index, 4, "TION")) {
+        if (contains(value, index, 4, new String[]{"TION"})) {
             result.append('X');
             index += 3;
-        } else if (contains(value, index, 3, "TIA", "TCH")) {
+        } else if (contains(value, index, 3, new String[]{"TIA", "TCH"})) {
             result.append('X');
             index += 3;
-        } else if (contains(value, index, 2, "TH") || contains(value, index, 3, "TTH")) {
-            if (contains(value, index + 2, 2, "OM", "AM") ||
+        } else if (contains(value, index, 2, new String[]{"TH"}) || contains(value, index, 3, new String[]{"TTH"})) {
+            if (contains(value, index + 2, 2, new String[]{"OM", "AM"}) ||
                 //-- special case "thomas", "thames" or germanic --//
-                contains(value, 0, 4, "VAN ", "VON ") ||
-                contains(value, 0, 3, "SCH")) {
+                contains(value, 0, 4, new String[]{"VAN ", "VON "}) ||
+                contains(value, 0, 3, new String[]{"SCH"})) {
                 result.append('T');
             } else {
                 result.append('0', 'T');
@@ -691,7 +691,7 @@ public class DoubleMetaphone implements StringEncoder {
             index += 2;
         } else {
             result.append('T');
-            index = contains(value, index + 1, 1, "T", "D") ? index + 2 : index + 1;
+            index = contains(value, index + 1, 1, new String[]{"T", "D"}) ? index + 2 : index + 1;
         }
         return index;
     }
@@ -700,13 +700,13 @@ public class DoubleMetaphone implements StringEncoder {
      * Handles 'W' cases.
      */
     private int handleW(final String value, final DoubleMetaphoneResult result, int index) {
-        if (contains(value, index, 2, "WR")) {
+        if (contains(value, index, 2, new String[]{"WR"})) {
             //-- can also be in middle of word --//
             result.append('R');
             index += 2;
         } else {
             if (index == 0 && (isVowel(charAt(value, index + 1)) ||
-                               contains(value, index, 2, "WH"))) {
+                               contains(value, index, 2, new String[]{"WH"}))) {
                 if (isVowel(charAt(value, index + 1))) {
                     //-- Wasserman should match Vasserman --//
                     result.append('A', 'F');
@@ -716,12 +716,12 @@ public class DoubleMetaphone implements StringEncoder {
                 }
                 index++;
             } else if ((index == value.length() - 1 && isVowel(charAt(value, index - 1))) ||
-                       contains(value, index - 1, 5, "EWSKI", "EWSKY", "OWSKI", "OWSKY") ||
-                       contains(value, 0, 3, "SCH")) {
+                       contains(value, index - 1, 5, new String[]{"EWSKI", "EWSKY", "OWSKI", "OWSKY"}) ||
+                       contains(value, 0, 3, new String[]{"SCH"})) {
                 //-- Arnow should match Arnoff --//
                 result.appendAlternate('F');
                 index++;
-            } else if (contains(value, index, 4, "WICZ", "WITZ")) {
+            } else if (contains(value, index, 4, new String[]{"WICZ", "WITZ"})) {
                 //-- Polish e.g. "filipowicz" --//
                 result.append("TS", "FX");
                 index += 4;
@@ -741,12 +741,12 @@ public class DoubleMetaphone implements StringEncoder {
             index++;
         } else {
             if (!((index == value.length() - 1) &&
-                  (contains(value, index - 3, 3, "IAU", "EAU") ||
-                   contains(value, index - 2, 2, "AU", "OU")))) {
+                  (contains(value, index - 3, 3, new String[]{"IAU", "EAU"}) ||
+                   contains(value, index - 2, 2, new String[]{"AU", "OU"})))) {
                 //-- French e.g. breaux --//
                 result.append("KS");
             }
-            index = contains(value, index + 1, 1, "C", "X") ? index + 2 : index + 1;
+            index = contains(value, index + 1, 1, new String[]{"C", "X"}) ? index + 2 : index + 1;
         }
         return index;
     }
@@ -761,7 +761,7 @@ public class DoubleMetaphone implements StringEncoder {
             result.append('J');
             index += 2;
         } else {
-            if (contains(value, index + 1, 2, "ZO", "ZI", "ZA") ||
+            if (contains(value, index + 1, 2, new String[]{"ZO", "ZI", "ZA"}) ||
                 (slavoGermanic && (index > 0 && charAt(value, index - 1) != 'T'))) {
                 result.append("S", "TS");
             } else {
@@ -778,7 +778,7 @@ public class DoubleMetaphone implements StringEncoder {
      * Complex condition 0 for 'C'.
      */
     private boolean conditionC0(final String value, final int index) {
-        if (contains(value, index, 4, "CHIA")) {
+        if (contains(value, index, 4, new String[]{"CHIA"})) {
             return true;
         }
         if (index <= 1) {
@@ -787,12 +787,12 @@ public class DoubleMetaphone implements StringEncoder {
         if (isVowel(charAt(value, index - 2))) {
             return false;
         }
-        if (!contains(value, index - 1, 3, "ACH")) {
+        if (!contains(value, index - 1, 3, new String[]{"ACH"})) {
             return false;
         }
         final char c = charAt(value, index + 2);
         return (c != 'I' && c != 'E') ||
-                contains(value, index - 2, 6, "BACHER", "MACHER");
+                contains(value, index - 2, 6, new String[]{"BACHER", "MACHER"});
     }
 
     /**
@@ -802,11 +802,11 @@ public class DoubleMetaphone implements StringEncoder {
         if (index != 0) {
             return false;
         }
-        if (!contains(value, index + 1, 5, "HARAC", "HARIS") &&
-                   !contains(value, index + 1, 3, "HOR", "HYM", "HIA", "HEM")) {
+        if (!contains(value, index + 1, 5, new String[]{"HARAC", "HARIS"}) &&
+                   !contains(value, index + 1, 3, new String[]{"HOR", "HYM", "HIA", "HEM"})) {
             return false;
         }
-        if (contains(value, 0, 5, "CHORE")) {
+        if (contains(value, 0, 5, new String[]{"CHORE"})) {
             return false;
         }
         return true;
@@ -816,10 +816,10 @@ public class DoubleMetaphone implements StringEncoder {
      * Complex condition 1 for 'CH'.
      */
     private boolean conditionCH1(final String value, final int index) {
-        return ((contains(value, 0, 4, "VAN ", "VON ") || contains(value, 0, 3, "SCH")) ||
-                contains(value, index - 2, 6, "ORCHES", "ARCHIT", "ORCHID") ||
-                contains(value, index + 2, 1, "T", "S") ||
-                ((contains(value, index - 1, 1, "A", "O", "U", "E") || index == 0) &&
+        return ((contains(value, 0, 4, new String[]{"VAN ", "VON "}) || contains(value, 0, 3, new String[]{"SCH"})) ||
+                contains(value, index - 2, 6, new String[]{"ORCHES", "ARCHIT", "ORCHID"}) ||
+                contains(value, index + 2, 1, new String[]{"T", "S"}) ||
+                ((contains(value, index - 1, 1, new String[]{"A", "O", "U", "E"}) || index == 0) &&
                  (contains(value, index + 2, 1, L_R_N_M_B_H_F_V_W_SPACE) || index + 1 == value.length() - 1)));
     }
 
@@ -828,12 +828,12 @@ public class DoubleMetaphone implements StringEncoder {
      */
     private boolean conditionL0(final String value, final int index) {
         if (index == value.length() - 3 &&
-            contains(value, index - 1, 4, "ILLO", "ILLA", "ALLE")) {
+            contains(value, index - 1, 4, new String[]{"ILLO", "ILLA", "ALLE"})) {
             return true;
         }
-        if ((contains(value, value.length() - 2, 2, "AS", "OS") ||
-                    contains(value, value.length() - 1, 1, "A", "O")) &&
-                   contains(value, index - 1, 4, "ALLE")) {
+        if ((contains(value, value.length() - 2, 2, new String[]{"AS", "OS"}) ||
+                    contains(value, value.length() - 1, 1, new String[]{"A", "O"})) &&
+                   contains(value, index - 1, 4, new String[]{"ALLE"})) {
             return true;
         }
         return false;
@@ -846,8 +846,8 @@ public class DoubleMetaphone implements StringEncoder {
         if (charAt(value, index + 1) == 'M') {
             return true;
         }
-        return contains(value, index - 1, 3, "UMB") &&
-               ((index + 1) == value.length() - 1 || contains(value, index + 2, 2, "ER"));
+        return contains(value, index - 1, 3, new String[]{"UMB"}) &&
+               ((index + 1) == value.length() - 1 || contains(value, index + 2, 2, new String[]{"ER"}));
     }
 
     //-- BEGIN HELPER FUNCTIONS --//
@@ -915,7 +915,7 @@ public class DoubleMetaphone implements StringEncoder {
      * matching up to length {@code length}.
      */
     protected static boolean contains(final String value, final int start, final int length,
-                                      final String... criteria) {
+                                      final String[] criteria) {
         boolean result = false;
         if (start >= 0 && start + length <= value.length()) {
             final String target = value.substring(start, start + length);
